@@ -76,6 +76,9 @@ class AddCastedVariablesHelper
         } else {
             // $niceValue = $v->forTemplate();
             $niceValue = $v->RAW();
+            if (is_string($niceValue) && !($v instanceof \SilverStripe\ORM\FieldType\DBHTMLText)) {
+                $niceValue = \SilverStripe\Core\Convert::raw2xml($niceValue);
+            }
         }
 
         if (is_array($niceValue)) {
