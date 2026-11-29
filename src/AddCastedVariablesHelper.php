@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Sunnysideup\AddCastedVariables;
 
+use SilverStripe\ORM\FieldType\DBHTMLText;
+use SilverStripe\Core\Convert;
 use SilverStripe\Core\Injector\Injectable;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\HTMLReadonlyField;
@@ -76,8 +78,8 @@ class AddCastedVariablesHelper
         } else {
             // $niceValue = $v->forTemplate();
             $niceValue = $v->RAW();
-            if (is_string($niceValue) && !($v instanceof \SilverStripe\ORM\FieldType\DBHTMLText)) {
-                $niceValue = \SilverStripe\Core\Convert::raw2xml($niceValue);
+            if (is_string($niceValue) && !($v instanceof DBHTMLText)) {
+                $niceValue = Convert::raw2xml($niceValue);
             }
         }
 
