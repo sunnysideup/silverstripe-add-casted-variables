@@ -8,11 +8,43 @@
 [![License](https://poser.pugx.org/sunnysideup/add-casted-variables/license)](https://packagist.org/packages/sunnysideup/add-casted-variables)
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/add-casted-variables/d/monthly)](https://packagist.org/packages/sunnysideup/add-casted-variables)
 
-## Documentation
+## TL;DR
 
--   [Developer Docs](docs/en/INDEX.md)
--   [User Guide](docs/en/userguide.md)
--   [API Docs](http://docs.ssmods.com/sunnysideup/add-casted-variables/classes.xhtml)
+Create 
+
+use like this:
+
+```php
+
+class MyDataObject extends DataObject
+{
+
+    private static $casting = [
+        'SomethingCool' => 'Varchar',
+    ]
+
+    public function getCMSFields()
+    {
+        $fields = parent::getCMSFields();
+        Injector::inst()->get(AddCastedVariablesHelper::class)->AddCastingFields(
+            $this,
+            $fields,
+            [
+                'MyOtherMethod' => 'Varchar',
+            ],
+            [
+                'LastEdited',
+            ]
+        );
+    }
+
+    public function getSomethingCool(): string
+    {
+        return 'Do the mamba!';
+    }
+}
+
+```
 
 ## Requirements
 
